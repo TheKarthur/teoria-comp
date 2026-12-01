@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.--><structure>
+	<type>turing</type>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="q0">
+			<x>80.0</x>
+			<y>200.0</y>
+			<initial/>
+		</state>
+		<state id="1" name="q1">
+			<x>230.0</x>
+			<y>200.0</y>
+		</state>
+		<state id="2" name="q2">
+			<x>380.0</x>
+			<y>110.0</y>
+		</state>
+		<state id="3" name="q3">
+			<x>530.0</x>
+			<y>200.0</y>
+		</state>
+		<state id="4" name="q4">
+			<x>680.0</x>
+			<y>110.0</y>
+		</state>
+		<state id="5" name="q5">
+			<x>680.0</x>
+			<y>310.0</y>
+		</state>
+		<state id="6" name="q6">
+			<x>380.0</x>
+			<y>310.0</y>
+		</state>
+		<state id="7" name="q7">
+			<x>380.0</x>
+			<y>430.0</y>
+		</state>
+		<state id="8" name="q8">
+			<x>560.0</x>
+			<y>430.0</y>
+		</state>
+		<state id="9" name="q9">
+			<x>740.0</x>
+			<y>430.0</y>
+			<final/>
+		</state>
+		<!--The list of transitions.-->
+		<!--q0: exige ao menos um 'a' inicial (garante n > 0)-->
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>a</read>
+			<write>X</write>
+			<move>R</move>
+		</transition>
+		<!--q1: pula os 'a' restantes do 1o bloco-->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>a</read>
+			<write>a</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read>Y</read>
+			<write>Y</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>3</to>
+			<read>b</read>
+			<write>Y</write>
+			<move>R</move>
+		</transition>
+		<!--q2: pula os 'Y' ja marcados do 2o bloco e marca o proximo 'b'-->
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>Y</read>
+			<write>Y</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>3</to>
+			<read>b</read>
+			<write>Y</write>
+			<move>R</move>
+		</transition>
+		<!--q3: pula os 'b' restantes do 2o bloco-->
+		<transition>
+			<from>3</from>
+			<to>3</to>
+			<read>b</read>
+			<write>b</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>4</to>
+			<read>Z</read>
+			<write>Z</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>5</to>
+			<read>a</read>
+			<write>Z</write>
+			<move>L</move>
+		</transition>
+		<!--q4: pula os 'Z' ja marcados do 3o bloco e marca o proximo 'a'-->
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>Z</read>
+			<write>Z</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>5</to>
+			<read>a</read>
+			<write>Z</write>
+			<move>L</move>
+		</transition>
+		<!--q5: volta para a esquerda ate o ultimo 'X' marcado-->
+		<transition>
+			<from>5</from>
+			<to>5</to>
+			<read>Z</read>
+			<write>Z</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>5</to>
+			<read>b</read>
+			<write>b</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>5</to>
+			<read>Y</read>
+			<write>Y</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>5</to>
+			<read>a</read>
+			<write>a</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>6</to>
+			<read>X</read>
+			<write>X</write>
+			<move>R</move>
+		</transition>
+		<!--q6: se houver mais 'a', inicia nova rodada; se encontrar 'Y', verifica fim-->
+		<transition>
+			<from>6</from>
+			<to>1</to>
+			<read>a</read>
+			<write>X</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>6</from>
+			<to>7</to>
+			<read>Y</read>
+			<write>Y</write>
+			<move>R</move>
+		</transition>
+		<!--q7: verifica se todo o 2o bloco foi marcado com 'Y'-->
+		<transition>
+			<from>7</from>
+			<to>7</to>
+			<read>Y</read>
+			<write>Y</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>7</from>
+			<to>8</to>
+			<read>Z</read>
+			<write>Z</write>
+			<move>R</move>
+		</transition>
+		<!--q8: verifica se todo o 3o bloco foi marcado com 'Z' e termina em branco-->
+		<transition>
+			<from>8</from>
+			<to>8</to>
+			<read>Z</read>
+			<write>Z</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>8</from>
+			<to>9</to>
+			<read/>
+			<write/>
+			<move>R</move>
+		</transition>
+	</automaton>
+</structure>

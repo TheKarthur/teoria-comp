@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!--Created with JFLAP 7.1.--><structure>
+	<type>turing</type>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="q0">
+			<x>80.0</x>
+			<y>160.0</y>
+			<initial/>
+		</state>
+		<state id="1" name="q1">
+			<x>230.0</x>
+			<y>160.0</y>
+		</state>
+		<state id="2" name="q2">
+			<x>380.0</x>
+			<y>160.0</y>
+		</state>
+		<state id="3" name="q3">
+			<x>530.0</x>
+			<y>160.0</y>
+		</state>
+		<state id="4" name="q4">
+			<x>420.0</x>
+			<y>250.0</y>
+		</state>
+		<state id="5" name="q5">
+			<x>420.0</x>
+			<y>360.0</y>
+		</state>
+		<state id="6" name="q6">
+			<x>240.0</x>
+			<y>360.0</y>
+		</state>
+		<state id="7" name="q7">
+			<x>240.0</x>
+			<y>480.0</y>
+		</state>
+		<state id="8" name="q8">
+			<x>420.0</x>
+			<y>480.0</y>
+		</state>
+		<state id="9" name="q9">
+			<x>640.0</x>
+			<y>290.0</y>
+		</state>
+		<state id="10" name="q10">
+			<x>680.0</x>
+			<y>160.0</y>
+		</state>
+		<state id="11" name="q11">
+			<x>830.0</x>
+			<y>160.0</y>
+		</state>
+		<state id="12" name="q12">
+			<x>830.0</x>
+			<y>50.0</y>
+			<final/>
+		</state>
+		<!--The list of transitions.-->
+		<!--q0: entrada vazia -> aceita; senao vai ate o fim da entrada-->
+		<transition>
+			<from>0</from>
+			<to>12</to>
+			<read/>
+			<write/>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>0</from>
+			<to>1</to>
+			<read>a</read>
+			<write>a</write>
+			<move>R</move>
+		</transition>
+		<!--q1: percorre entrada ate o branco e escreve delimitador #-->
+		<transition>
+			<from>1</from>
+			<to>1</to>
+			<read>a</read>
+			<write>a</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>1</from>
+			<to>2</to>
+			<read/>
+			<write>#</write>
+			<move>L</move>
+		</transition>
+		<!--q2: volta ao inicio da fita-->
+		<transition>
+			<from>2</from>
+			<to>2</to>
+			<read>a</read>
+			<write>a</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>2</from>
+			<to>3</to>
+			<read/>
+			<write/>
+			<move>R</move>
+		</transition>
+		<!--q3: laco externo (para cada a, marca X e copia toda a entrada)-->
+		<transition>
+			<from>3</from>
+			<to>3</to>
+			<read>X</read>
+			<write>X</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>4</to>
+			<read>a</read>
+			<write>X</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>3</from>
+			<to>10</to>
+			<read>#</read>
+			<write>#</write>
+			<move>L</move>
+		</transition>
+		<!--q4: volta ao inicio da entrada antes de iniciar a copia-->
+		<transition>
+			<from>4</from>
+			<to>4</to>
+			<read>X</read>
+			<write>X</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>4</from>
+			<to>5</to>
+			<read/>
+			<write/>
+			<move>R</move>
+		</transition>
+		<!--q5: laco interno (copia cada simbolo da entrada para a direita de #)-->
+		<transition>
+			<from>5</from>
+			<to>6</to>
+			<read>a</read>
+			<write>A</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>6</to>
+			<read>X</read>
+			<write>B</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>5</from>
+			<to>9</to>
+			<read>#</read>
+			<write>#</write>
+			<move>L</move>
+		</transition>
+		<!--q6: vai ate o final da area de saida e escreve um a-->
+		<transition>
+			<from>6</from>
+			<to>6</to>
+			<read>a</read>
+			<write>a</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>6</from>
+			<to>6</to>
+			<read>X</read>
+			<write>X</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>6</from>
+			<to>6</to>
+			<read>#</read>
+			<write>#</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>6</from>
+			<to>7</to>
+			<read/>
+			<write>a</write>
+			<move>L</move>
+		</transition>
+		<!--q7: volta pela area de saida ate o delimitador #-->
+		<transition>
+			<from>7</from>
+			<to>7</to>
+			<read>a</read>
+			<write>a</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>7</from>
+			<to>8</to>
+			<read>#</read>
+			<write>#</write>
+			<move>L</move>
+		</transition>
+		<!--q8: volta na area de entrada ate o ultimo A ou B copiado-->
+		<transition>
+			<from>8</from>
+			<to>8</to>
+			<read>a</read>
+			<write>a</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>8</from>
+			<to>8</to>
+			<read>X</read>
+			<write>X</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>8</from>
+			<to>5</to>
+			<read>A</read>
+			<write>A</write>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>8</from>
+			<to>5</to>
+			<read>B</read>
+			<write>B</write>
+			<move>R</move>
+		</transition>
+		<!--q9: restaura A->a e B->X voltando ao inicio da entrada-->
+		<transition>
+			<from>9</from>
+			<to>9</to>
+			<read>A</read>
+			<write>a</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>9</from>
+			<to>9</to>
+			<read>B</read>
+			<write>X</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>9</from>
+			<to>3</to>
+			<read/>
+			<write/>
+			<move>R</move>
+		</transition>
+		<!--q10: limpeza - volta ao inicio da fita-->
+		<transition>
+			<from>10</from>
+			<to>10</to>
+			<read>X</read>
+			<write>X</write>
+			<move>L</move>
+		</transition>
+		<transition>
+			<from>10</from>
+			<to>11</to>
+			<read/>
+			<write/>
+			<move>R</move>
+		</transition>
+		<!--q11: limpeza - apaga os X originais e o # deixando apenas a^(x^2)-->
+		<transition>
+			<from>11</from>
+			<to>11</to>
+			<read>X</read>
+			<write/>
+			<move>R</move>
+		</transition>
+		<transition>
+			<from>11</from>
+			<to>12</to>
+			<read>#</read>
+			<write/>
+			<move>R</move>
+		</transition>
+	</automaton>
+</structure>

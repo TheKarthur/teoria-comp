@@ -1,0 +1,21 @@
+{
+  "name": "simulador-mt-2fitas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador de Máquina de Turing com Duas Fitas - Teoria da Computação (INF05035)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/simulator.test.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.10"
+  }
+}
