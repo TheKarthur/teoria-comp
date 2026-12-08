@@ -1,8 +1,37 @@
 /**
  * Simulador de Máquina de Turing com Duas Fitas.
  *
- * Cada fita é um Map (posição inteira -> símbolo) que guarda apenas células
- * não-brancas, permitindo crescimento infinito para a esquerda e para a direita.
+ * Formatos das principais estruturas usadas no motor:
+ *
+ * - fita: Map<number, string> (guarda apenas células não-brancas)
+ *     Ex.: entrada "aba" -> Map { 0 => 'a', 1 => 'b', 2 => 'a' }
+ *     Posições ausentes representam o símbolo branco ('').
+ *
+ * - transicao:
+ *     {
+ *       id: 0,
+ *       origem: '0',   destino: '1',
+ *       ler1: 'a',     escrever1: 'a', mover1: 'R',   // 'L' | 'R' | 'S'
+ *       ler2: '',      escrever2: 'a', mover2: 'R'
+ *     }
+ *
+ * - maquina (gerada por lerArquivoJff2Fitas em jffParser.js):
+ *     {
+ *       fitas: 2,
+ *       estadoInicialId: '0',
+ *       estadosFinaisIds: ['4'],
+ *       transicoes: [ transicao, ... ]
+ *     }
+ *
+ * - config (estado instantâneo da simulação):
+ *     {
+ *       estadoAtual: '0',
+ *       fita1: Map { ... },    cabecote1: 0,
+ *       fita2: Map { ... },    cabecote2: 0,
+ *       passos: 0,
+ *       status: 'executando',  // 'executando' | 'aceito' | 'rejeitado' | 'limite_atingido'
+ *       ultimaTransicaoId: null
+ *     }
  */
 
 export const BRANCO = '';
