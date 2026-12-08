@@ -5,7 +5,6 @@ import { resolve } from 'node:path';
 
 import { lerArquivoJff2Fitas } from '../src/parser/jffParser.js';
 import {
-  ErroNaoImplementado,
   executarSimulacao,
   fitaParaTexto,
 } from '../src/engine/simulator.js';
@@ -51,24 +50,8 @@ describe('Leitor de arquivos .jff (2 fitas)', () => {
   });
 });
 
-function simuladorImplementado() {
-  const m = carregarExemplo('anbnan_2fitas.jff');
-  try {
-    executarSimulacao(m, 'aba');
-    return true;
-  } catch (err) {
-    if (err instanceof ErroNaoImplementado) return false;
-    throw err;
-  }
-}
-
 describe('Simulador de MT com 2 fitas (src/engine/simulator.js)', () => {
-  const pronto = simuladorImplementado();
-  const motivoSkip =
-    !pronto &&
-    'Implemente src/engine/simulator.js manualmente para ativar este teste';
-
-  it('reconhece a^n b^n a^n (n > 0) em tempo linear', { skip: motivoSkip }, () => {
+  it('reconhece a^n b^n a^n (n > 0) em tempo linear', () => {
     const m = carregarExemplo('anbnan_2fitas.jff');
     for (const valida of ['aba', 'aabbaa', 'aaabbbaaa', 'aaaabbbbaaaa']) {
       const res = executarSimulacao(m, valida);
@@ -90,7 +73,7 @@ describe('Simulador de MT com 2 fitas (src/engine/simulator.js)', () => {
     }
   });
 
-  it('reconhece palíndromos sobre {a, b}', { skip: motivoSkip }, () => {
+  it('reconhece palíndromos sobre {a, b}', () => {
     const m = carregarExemplo('palindromo_2fitas.jff');
     for (const valida of ['', 'a', 'b', 'aa', 'aba', 'abba', 'aabaa', 'babab']) {
       const res = executarSimulacao(m, valida);
@@ -102,7 +85,7 @@ describe('Simulador de MT com 2 fitas (src/engine/simulator.js)', () => {
     }
   });
 
-  it('computa o duplicador f(w) = ww na Fita 1', { skip: motivoSkip }, () => {
+  it('computa o duplicador f(w) = ww na Fita 1', () => {
     const m = carregarExemplo('duplica_w_2fitas.jff');
     for (const w of ['', 'a', 'b', 'ab', 'aba', 'bbaa']) {
       const res = executarSimulacao(m, w);
@@ -115,7 +98,7 @@ describe('Simulador de MT com 2 fitas (src/engine/simulator.js)', () => {
     }
   });
 
-  it('respeita limitePassos em caso de loop infinito', { skip: motivoSkip }, () => {
+  it('respeita limitePassos em caso de loop infinito', () => {
     const xmlLoop = `<?xml version="1.0" encoding="UTF-8"?>
       <structure>
         <type>turing</type>

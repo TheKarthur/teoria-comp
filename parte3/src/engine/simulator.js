@@ -9,13 +9,6 @@
 export const BRANCO = '';
 export const LIMITE_PASSOS_PADRAO = 10000;
 
-export class ErroNaoImplementado extends Error {
-  constructor(nomeFuncao) {
-    super(`A função "${nomeFuncao}" não foi implementada.`);
-    this.name = 'ErroNaoImplementado';
-  }
-}
-
 function moverCabecote(posicao, direcao) {
   if (direcao === 'R') return posicao + 1;
   if (direcao === 'L') return posicao - 1;

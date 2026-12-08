@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { lerArquivoJff2Fitas, formatarSimbolo } from './parser/jffParser.js';
 import {
   LIMITE_PASSOS_PADRAO,
-  ErroNaoImplementado,
   criarConfiguracaoInicial,
   executarSimulacao,
   executarPasso,
@@ -12,14 +11,6 @@ import MachineLoader from './components/MachineLoader.jsx';
 import Controls from './components/Controls.jsx';
 import TapeView from './components/TapeView.jsx';
 import TransitionTable from './components/TransitionTable.jsx';
-
-function criarFitaPrevia(texto) {
-  const mapa = new Map();
-  for (let i = 0; i < texto.length; i += 1) {
-    mapa.set(i, texto[i]);
-  }
-  return mapa;
-}
 
 function formatarRegistroPasso(maquina, passo, transicaoId) {
   const tr = maquina.transicoes.find((t) => t.id === transicaoId);
@@ -44,8 +35,6 @@ function obterInfoStatus(status) {
       return { texto: 'Rejeitado', classe: 'badge-danger' };
     case 'limite_atingido':
       return { texto: 'Limite de passos atingido', classe: 'badge-warning' };
-    case 'nao_implementado':
-      return { texto: 'Aguardando implementação', classe: 'badge-warning' };
     default:
       return { texto: 'Pronto / Executando', classe: 'badge-info' };
   }
@@ -84,21 +73,7 @@ export default function App() {
       setConfig(inicial);
       setAvisoMotor(null);
     } catch (err) {
-      if (err instanceof ErroNaoImplementado) {
-        setAvisoMotor(err.message);
-        setConfig({
-          estadoAtual: maqAlvo.estadoInicialId,
-          fita1: criarFitaPrevia(ent1),
-          fita2: criarFitaPrevia(ent2),
-          cabecote1: 0,
-          cabecote2: 0,
-          passos: 0,
-          status: 'nao_implementado',
-          ultimaTransicaoId: null,
-        });
-      } else {
-        setAvisoMotor(err.message);
-      }
+      setAvisoMotor(err.message);
     }
   };
 
@@ -238,11 +213,7 @@ export default function App() {
 
         {avisoMotor && (
           <div className="alert alert-warning" role="status">
-            <strong>Rotina principal pendente:</strong> {avisoMotor}{' '}
-            <span>
-              Abra <code>src/engine/simulator.js</code>, preencha as 4 funções
-              manualmente e valide com <code>npm test</code>.
-            </span>
+            <strong>Erro no simulador:</strong> {avisoMotor}
           </div>
         )}
 
